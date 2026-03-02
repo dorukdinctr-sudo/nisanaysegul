@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayşegül & Güney Nişan Davetiyesi</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: #efe9df;
+            text-align: center;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Kapak Alanı */
+        .cover {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #d6c3a3, #f4efe6);
+            position: relative;
+            z-index: 10;
+        }
+
+        .letter {
+            width: 300px;
+            height: 200px;
+            background: #fdfaf5;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 1s ease;
+        }
+
+        .letter:before {
+            content: "";
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 100px solid #fdfaf5;
+            transform-origin: bottom;
+            transition: transform 0.8s ease;
+            z-index: 2;
+        }
+
+        .seal {
+            width: 60px;
+            height: 60px;
+            background: #8b0000;
+            border-radius: 50%;
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 3;
+            transition: 0.5s;
+        }
+
+        /* Açılma Animasyonları */
+        .open { transform: translateY(100px); }
+        .open:before { transform: rotateX(180deg); z-index: 0; }
+        .open .seal { opacity: 0; transform: translateX(-50%) scale(0); }
+
+        /* İçerik Alanı */
+        .invitation {
+            display: none;
+            opacity: 0;
+            background: white;
+            padding: 80px 20px;
+            transition: opacity 1.5s ease;
+        }
+
+        .show-content { display: block !important; opacity: 1; }
+
+        .section { padding: 40px 20px; border-bottom: 1px dashed #d6c3a3; }
+        .section:last-child { border: none; }
+
+        h1 { font-size: 36px; color: #a67c00; margin-bottom: 10px; }
+        h2 { font-size: 22px; color: #444; }
+        p { font-size: 18px; color: #555; line-height: 1.6; }
+
+        .line { width: 60px; height: 2px; background: #a67c00; margin: 20px auto; }
+
+        .countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8b0000;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .button {
+            padding: 12px 25px;
+            background: #a67c00;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .button:hover { background: #866500; transform: scale(1.05); }
+        .calendar-btn { background: #444; }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="cover" id="cover">
+    <div class="letter" onclick="openLetter(this)">
+        <div class="seal">A&G</div>
+    </div>
+</div>
+
+<div class="invitation" id="invitation">
+    <h1>Ayşegül & Güney</h1>
+    <div class="line"></div>
+    <p>Hayatımızın en özel adımını atarken,<br>
+    mutluluğumuzu sizlerle paylaşmaktan onur duyarız.</p>
+
+    <div class="section">
+        <h2>⏳ Büyük Güne Kalan Süre</h2>
+        <div id="countdown" class="countdown">Hesaplanıyor...</div>
+    </div>
+
+    <div class="section">
+        <h2>💍 Nişan Töreni</h2>
+        <p><strong>13 Haziran Cumartesi 2026</strong><br>Saat: 19:00</p>
+    </div>
+
+    <div class="section">
+        <h2>📍 Mekan</h2>
+        <p>Natürpark Açık Kır Düğün Salonu<br>Yunusemre / Manisa</p>
+        
+        <div class="button-group">
+            <a class="button" href="https://maps.google.com/?q=Natürpark+Manisa" target="_blank">📍 Konumu Aç</a>
+            <a class="button calendar-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Ayşegül+%26+Güney+Nişan&dates=20260613T160000Z/20260613T200000Z&details=Mutluluğumuza+ortak+olmanızdan+onur+duyarız.&location=Natürpark+Açık+Kır+Düğün+Salonu+Manisa" target="_blank">🗓️ Takvime İşle</a>
+        </div>
+    </div>
+
+    <div class="section">
+        <p>Sizleri aramızda görmekten mutluluk duyarız 💛</p>
+    </div>
+</div>
+
+<script>
+function startCountdown() {
+    const target = new Date("June 13, 2026 19:00:00").getTime();
+    
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML = `${d}g ${h}sa ${m}dk ${s}sn`;
+    }, 1000);
+}
+
+function openLetter(el) {
+    // Mektubu aç
+    el.classList.add("open");
+    
+    // Müziği çal
+    const music = document.getElementById("bgMusic");
+    music.play().catch(() => console.log("Müzik için kullanıcı etkileşimi gerekiyor."));
+
+    // İçeriği göster ve kaydır
+    setTimeout(() => {
+        document.getElementById("invitation").classList.add("show-content");
+        startCountdown();
+        
+        window.scrollTo({
+            top: window.innerHeight,
+            behavior: "smooth"
+        });
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
